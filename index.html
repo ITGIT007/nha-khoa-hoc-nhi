@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="8fd771b09677">
+<meta name="build" content="f063ad3e1960">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#00796b">
+<meta name="theme-color" content="#4db6ac">
 <title>Nhà Khoa Học Nhí – Cây Cối, Con Vật, Cơ Thể Em</title>
 <meta name="description" content="Game Tự nhiên và Xã hội lớp 3: chạm vào đúng bộ phận của cây, của cá và chim; tìm hiểu cơ quan tiêu hóa, tim, mạch máu, não và thần kinh; phương hướng trên bản đồ, Mặt Trời, Trái Đất, Mặt Trăng. Sai có giải thích. Chơi bằng bàn tay qua camera hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#00796b; --c2:#004d40; --bd:#00251f; --pill:rgba(0,37,31,.85); }
+  :root { --a:#ffd54f; --c1:#00897b; --c2:#00695c; --bd:#00332c; --pill:rgba(0,105,92,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#00796b; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#4db6ac; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -734,7 +734,7 @@ const GAME = {
     if (wait) { wait -= dt; if (wait <= 0) { wait = 0; flash = null; nextQ(); } }
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0); },
   draw(c, t) {
-    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#00796b'); g.addColorStop(1, '#004d40'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4db6ac'); g.addColorStop(1, '#00897b'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,.06)'; c.lineWidth = 1; for (let x = 0; x < W; x += 32) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 32) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     if (!Q) return;
     panel(c, 12, PR.y, W - 24, PR.h, '#fff', 16); const px = clamp(Math.min(W * 0.045, PR.h * 0.3), 16, 30); c.font = F(800, px); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; const ls = wrap(c, Q.prompt, W - 60), lh = px * 1.22; ls.forEach((l, i) => c.fillText(l, W / 2, PR.y + PR.h / 2 - (ls.length - 1) * lh / 2 + i * lh));
